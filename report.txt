@@ -1,0 +1,109 @@
+REPORTE DE CLASIFICACIÓN DE SEÑALES DE RADAR 2
+===========================================
+
+1. INTRODUCCIÓN
+--------------
+Este proyecto implementa un sistema de clasificación de señales de radar utilizando transformadas wavelet Frequency B-Spline (fbsp8) y redes neuronales profundas. El objetivo principal es clasificar diferentes tipos de señales de radar con alta precisión, utilizando un enfoque mejorado con wavelet de orden 8 y frecuencia central 1.0.
+
+2. IMPLEMENTACIÓN
+----------------
+2.1 Preprocesamiento de Datos
+- Dataset utilizado: RadComOta2.45GHz.hdf5
+- Porcentaje de datos utilizados: 31.7%
+- Muestras por clase: 25,677
+- Distribución de clases:
+  * AM-DSB_AM radio: 25,677 muestras
+  * AM-SSB_AM radio: 25,677 muestras
+  * ASK_short-range: 25,677 muestras
+  * BPSK_SATCOM: 25,677 muestras
+  * FMCW_Radar Altimeter: 25,677 muestras
+  * PULSED_Air-Ground-MTI: 25,677 muestras
+  * PULSED_Airborne-detection: 25,677 muestras
+  * PULSED_Airborne-range: 25,677 muestras
+  * PULSED_Ground mapping: 25,677 muestras
+
+2.2 Arquitectura del Modelo
+- Red neuronal densa con 3 capas:
+  * Capa 1: 128 neuronas + BatchNormalization + Dropout
+  * Capa 2: 64 neuronas + BatchNormalization + Dropout
+  * Capa 3: 9 neuronas (salida)
+- Parámetros totales: 239,113 (934.04 KB)
+- Parámetros entrenables: 238,729 (932.54 KB)
+- Parámetros no entrenables: 384 (1.50 KB)
+
+2.3 Configuración del Entrenamiento
+- Épocas: 30
+- Batch size: 64
+- Optimizador: Adam con learning rate de 5e-4
+- Función de pérdida: Sparse Categorical Crossentropy
+- Métricas: Accuracy
+- Early stopping implementado
+- Class weights aplicados para balancear las clases
+
+3. RESULTADOS
+------------
+3.1 Rendimiento General
+- Precisión en conjunto de prueba: 84.87%
+- Precisión en señales AM y ASK:
+  * AM-DSB_AM radio: 49.04%
+  * AM-SSB_AM radio: 46.87%
+  * ASK_short-range: 81.94%
+- Recall en señales AM y ASK:
+  * AM-DSB_AM radio: 54.84%
+  * AM-SSB_AM radio: 53.91%
+  * ASK_short-range: 55.61%
+
+3.2 Progreso del Entrenamiento
+Época 1:  68.04% accuracy
+Época 5:  80.69% accuracy
+Época 10: 81.48% accuracy
+Época 20: 82.86% accuracy
+Época 30: 83.41% accuracy
+
+3.3 Análisis de Confusión
+- Mayor confusión entre clases AM-DSB y AM-SSB
+- Confusión significativa entre AM-SSB y ASK_short-range
+- Excelente clasificación de señales PULSED (precisión >99%)
+- Matriz de confusión detallada guardada en results/logs/training_results.json
+
+4. TIEMPOS DE EJECUCIÓN
+----------------------
+- Tiempo total de ejecución: 2030.93 segundos (33.85 minutos)
+- Tiempo de entrenamiento: 197.28 segundos
+
+5. ARCHIVOS GENERADOS
+--------------------
+- Modelo final: results/models/final_model.h5
+- Resultados de entrenamiento: results/logs/training_results.json
+- Gráficos de distribución: results/plots/train_test_distribution.png
+- Logs de entrenamiento: results/logs/training.log
+
+6. CONCLUSIONES
+--------------
+6.1 Logros
+- Precisión general aceptable (84.87%)
+- Excelente clasificación de señales PULSED (>99%)
+- Buen balance entre precisión de entrenamiento y validación
+
+6.2 Áreas de Mejora
+- Baja precisión en señales AM (46-49%)
+- Recall moderado en señales AM y ASK (53-55%)
+- Necesidad de mejorar la distinción entre AM-DSB y AM-SSB
+
+6.3 Recomendaciones
+- Investigar características específicas para mejorar la clasificación de señales AM
+- Considerar técnicas de aumento de datos para señales AM y ASK
+- Explorar arquitecturas más complejas para mejorar la precisión en clases problemáticas
+- Evaluar diferentes configuraciones de la wavelet Frequency B-Spline
+
+7. PRÓXIMOS PASOS
+----------------
+1. Análisis detallado de las señales AM mal clasificadas
+2. Implementación de técnicas de aumento de datos específicas para AM
+3. Experimentación con diferentes órdenes de la wavelet Frequency B-Spline
+4. Optimización de hiperparámetros para mejorar la precisión en AM
+5. Validación con datos adicionales
+6. Investigación de características adicionales para mejorar la distinción entre AM-DSB y AM-SSB
+
+===========================================
+Fin del Reporte 
